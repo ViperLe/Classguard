@@ -4,4 +4,4 @@ Phiên bản miễn phí dành cho Giảng viên (Windows-first, viết bằng P
 """
 
 __app_name__ = "ClassGuard"
-__version__ = "1.0.0"
+__version__ = "1.0.1"

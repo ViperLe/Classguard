@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import sys
 import tempfile
@@ -45,6 +46,27 @@ from classguard.win_monitor import ActivityMonitor
 
 
 class TestClassGuardUnit(unittest.TestCase):
+    def test_tkinter_fonts_are_strictly_integers(self) -> None:
+        """Đảm bảo mọi cỡ chữ font Tkinter đều là số nguyên (tránh TclError trên Windows)."""
+        for fname in ("lecturer_app.py", "student_app.py"):
+            src = (ROOT / "classguard" / fname).read_text(encoding="utf-8")
+            tree = ast.parse(src, filename=fname)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Tuple) and len(node.elts) >= 2:
+                    first = node.elts[0]
+                    second = node.elts[1]
+                    if isinstance(first, ast.Constant) and first.value == "Segoe UI":
+                        self.assertIsInstance(
+                            second,
+                            ast.Constant,
+                            f"{fname}:{node.lineno} cỡ chữ font phải là hằng số nguyên",
+                        )
+                        self.assertIsInstance(
+                            second.value,
+                            int,
+                            f"{fname}:{node.lineno} cỡ chữ font không được là float: {second.value!r}",
+                        )
+
     def test_academic_integrity_notice_embedded(self) -> None:
         self.assertIn("Claude", ACADEMIC_INTEGRITY_POLICY_NOTICE)
         self.assertIn("ChatGPT", ACADEMIC_INTEGRITY_POLICY_NOTICE)

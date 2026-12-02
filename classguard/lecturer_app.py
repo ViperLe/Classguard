@@ -62,7 +62,7 @@ def main() -> None:
 
     root = tk.Tk()
     root.title("ClassGuard — Máy Chủ Giảng Viên")
-    root.geometry("440x250")
+    root.geometry("500x275")
     root.resizable(False, False)
     root.configure(bg="#f8fafc")
 
@@ -82,9 +82,11 @@ def main() -> None:
     tk.Label(
         body,
         text="🟢 Hệ thống đang chạy (Miễn phí • Hoạt động cục bộ trên Wi-Fi lớp)",
-        font=("Segoe UI", 9.5, "bold"),
+        font=("Segoe UI", 10, "bold"),
         fg="#15803d",
         bg="#f8fafc",
+        wraplength=460,
+        justify="left",
     ).pack(anchor="w")
 
     tk.Label(

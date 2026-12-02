@@ -104,7 +104,7 @@ class StudentAppGUI:
         tk.Label(
             header,
             text="Điểm danh thông minh • Giữ tập trung để đạt trọn 10% điểm chuyên cần",
-            font=("Segoe UI", 9.5),
+            font=("Segoe UI", 10),
             fg="#dbeafe",
             bg="#1e3a8a",
         ).pack(anchor="w", pady=(2, 0))
@@ -133,7 +133,7 @@ class StudentAppGUI:
         self.lbl_scan_status = tk.Label(
             room_card,
             text="📡 Đang tìm máy Giảng viên trên mạng Wi-Fi trường...",
-            font=("Segoe UI", 9.5),
+            font=("Segoe UI", 10),
             fg="#2563eb",
             bg="#ffffff",
         )
@@ -166,11 +166,11 @@ class StudentAppGUI:
 
         row_ip = tk.Frame(self.manual_frame, bg="#ffffff")
         row_ip.pack(fill="x")
-        tk.Label(row_ip, text="Địa chỉ IP:", bg="#ffffff", font=("Segoe UI", 9.5)).pack(side="left")
+        tk.Label(row_ip, text="Địa chỉ IP:", bg="#ffffff", font=("Segoe UI", 10)).pack(side="left")
         tk.Entry(row_ip, textvariable=self.selected_host, width=18, font=("Segoe UI", 10)).pack(
             side="left", padx=(6, 12)
         )
-        tk.Label(row_ip, text="Cổng:", bg="#ffffff", font=("Segoe UI", 9.5)).pack(side="left")
+        tk.Label(row_ip, text="Cổng:", bg="#ffffff", font=("Segoe UI", 10)).pack(side="left")
         tk.Entry(row_ip, textvariable=self.selected_port, width=7, font=("Segoe UI", 10)).pack(
             side="left", padx=(6, 0)
         )
@@ -213,7 +213,7 @@ class StudentAppGUI:
         self.lbl_login_msg = tk.Label(
             self.frame_login,
             text="",
-            font=("Segoe UI", 9.5, "bold"),
+            font=("Segoe UI", 10, "bold"),
             fg="#dc2626",
             bg="#f1f5f9",
             wraplength=480,
@@ -228,7 +228,7 @@ class StudentAppGUI:
                 "🔒 Minh bạch: Ứng dụng chỉ giám sát khi tiết học đang diễn ra và tự ngắt hoàn toàn "
                 "khi hết giờ. Không ghi mật khẩu, không chụp ảnh màn hình."
             ),
-            font=("Segoe UI", 8.5),
+            font=("Segoe UI", 9),
             fg="#64748b",
             bg="#f1f5f9",
             wraplength=480,
@@ -238,10 +238,10 @@ class StudentAppGUI:
     def _make_labeled_entry(
         self, parent: tk.Widget, label: str, var: tk.StringVar, large: bool = False
     ) -> None:
-        tk.Label(parent, text=label, font=("Segoe UI", 9.5, "bold"), fg="#334155", bg="#ffffff").pack(
+        tk.Label(parent, text=label, font=("Segoe UI", 10, "bold"), fg="#334155", bg="#ffffff").pack(
             anchor="w", pady=(4, 2)
         )
-        font = ("Segoe UI", 14, "bold") if large else ("Segoe UI", 10.5)
+        font = ("Segoe UI", 14, "bold") if large else ("Segoe UI", 11)
         e = tk.Entry(parent, textvariable=var, font=font, bd=1, relief="solid")
         e.pack(fill="x", ipady=5)
 
@@ -262,7 +262,7 @@ class StudentAppGUI:
         self.lbl_banner_sub = tk.Label(
             self.status_banner,
             text="Hãy giữ ứng dụng này mở suốt tiết học để ghi nhận 100% chuyên cần.",
-            font=("Segoe UI", 9.5),
+            font=("Segoe UI", 10),
             fg="#ecfdf5",
             bg="#16a34a",
             wraplength=470,
@@ -276,7 +276,7 @@ class StudentAppGUI:
         self.lbl_class_info = tk.Label(
             info_card,
             text="",
-            font=("Segoe UI", 10.5, "bold"),
+            font=("Segoe UI", 11, "bold"),
             fg="#0f172a",
             bg="#ffffff",
             justify="left",
@@ -285,7 +285,7 @@ class StudentAppGUI:
         self.lbl_student_info = tk.Label(
             info_card,
             text="",
-            font=("Segoe UI", 9.5),
+            font=("Segoe UI", 10),
             fg="#475569",
             bg="#ffffff",
             justify="left",
@@ -335,7 +335,7 @@ class StudentAppGUI:
             self.frame_active,
             text="Quay lại màn hình chính",
             command=self._return_to_login,
-            font=("Segoe UI", 10.5, "bold"),
+            font=("Segoe UI", 11, "bold"),
             bg="#2563eb",
             fg="#ffffff",
             relief="flat",
@@ -601,7 +601,7 @@ class StudentAppGUI:
         tk.Label(
             win,
             text="📊 CÂU HỎI TƯƠNG TÁC NHANH (ĐIỂM DANH TẬP TRUNG)",
-            font=("Segoe UI", 10.5, "bold"),
+            font=("Segoe UI", 11, "bold"),
             fg="#6d28d9",
             bg="#ffffff",
         ).pack(pady=(16, 6), padx=16, anchor="w")
@@ -627,7 +627,7 @@ class StudentAppGUI:
                 win,
                 text=opt,
                 command=lambda i=idx: choose(i),
-                font=("Segoe UI", 10.5, "bold"),
+                font=("Segoe UI", 11, "bold"),
                 bg="#eff6ff",
                 fg="#1e3a8a",
                 activebackground="#2563eb",
