@@ -1,0 +1,4 @@
+# ClassGuard chạy HOÀN TOÀN bằng thư viện chuẩn Python 3.9+ (0 thư viện bắt buộc)!
+# Chỉ cần cài PyInstaller hoặc Nuitka khi bạn muốn đóng gói ra file .exe độc lập cho Windows:
+# pyinstaller>=6.0.0
+# nuitka>=2.0.0

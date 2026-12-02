@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# PyInstaller / Nuitka builds
+build/
+dist/
+*.spec
+*.build/
+*.dist/
+*.onefile-build/
+
+# Local SQLite databases & runtime data
+*.db
+*.sqlite
+*.sqlite3
+.classguard_data/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

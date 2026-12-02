@@ -1,0 +1,77 @@
+name: Build Windows Executables
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run automated unit and end-to-end tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Build ClassGuard_GiangVien.exe
+        run: |
+          python -m PyInstaller --noconfirm --onefile --windowed `
+            --name "ClassGuard_GiangVien" `
+            --collect-submodules classguard `
+            run_lecturer.py
+
+      - name: Build ClassGuard_SinhVien.exe
+        run: |
+          python -m PyInstaller --noconfirm --onefile --windowed `
+            --name "ClassGuard_SinhVien" `
+            --collect-submodules classguard `
+            run_student.py
+
+      - name: Generate SHA-256 release integrity manifest
+        run: |
+          python -c "from pathlib import Path; from classguard.integrity import compute_exe_release_digest; d=compute_exe_release_digest(Path('dist/ClassGuard_SinhVien.exe')); Path('dist/student_release_digest.txt').write_text(d, encoding='utf-8'); print('Release digest:', d)"
+
+      - name: Bundle Windows release package with guide
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_pkg | Out-Null
+          Copy-Item dist/ClassGuard_GiangVien.exe release_pkg/
+          Copy-Item dist/ClassGuard_SinhVien.exe release_pkg/
+          Copy-Item dist/student_release_digest.txt release_pkg/
+          Copy-Item HUONG_DAN_SU_DUNG.md release_pkg/
+          Copy-Item LICENSE release_pkg/
+          Compress-Archive -Path release_pkg/* -DestinationPath ClassGuard_Windows_Bundle.zip -Force
+
+      - name: Upload Windows .exe bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClassGuard_Windows_Bundle
+          path: ClassGuard_Windows_Bundle.zip
+
+      - name: Publish GitHub Release on version tag (v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ClassGuard_Windows_Bundle.zip
+            dist/ClassGuard_GiangVien.exe
+            dist/ClassGuard_SinhVien.exe
+            dist/student_release_digest.txt
+          generate_release_notes: true
